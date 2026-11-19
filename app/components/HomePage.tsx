@@ -11,6 +11,7 @@ import {
   HiCloud,
   HiCollection,
   HiDeviceMobile,
+  HiDeviceTablet,
   HiHeart,
   HiLocationMarker,
   HiLightningBolt,
@@ -48,6 +49,7 @@ const instagramUrl = 'https://instagram.com/ritualist.app';
 const shot = (name: string) => `/screenshots/v2/${name}.webp`;
 
 const navTargets: { href: string; key: keyof HomeCopy['nav'] }[] = [
+  { href: '#coach', key: 'coach' },
   { href: '#habits', key: 'habits' },
   { href: '#places', key: 'places' },
   { href: '#fasting', key: 'fasting' },
@@ -68,6 +70,12 @@ type Scene = {
 
 // The hero's rotating scenes: one screen and one moment each, all real.
 const scenes: Scene[] = [
+  {
+    key: 'coach',
+    icon: HiSparkles,
+    accent: '#ff9f0a',
+    screen: 'coach-tabbar',
+  },
   {
     key: 'habits',
     icon: HiCheck,
@@ -108,11 +116,13 @@ const scenes: Scene[] = [
 
 const coaches = [
   { name: 'Taisu', file: 'coach-taisu', free: true },
+  { name: 'Pippo', file: 'coach-pippo', free: true },
   { name: 'Wren', file: 'coach-wren' },
   { name: 'Moss', file: 'coach-moss' },
   { name: 'Pip', file: 'coach-pip' },
   { name: 'Luna', file: 'coach-luna' },
   { name: 'Bruno', file: 'coach-bruno' },
+  { name: 'Ollie', file: 'coach-ollie' },
 ];
 
 const planOrder = ['annual', 'monthly', 'lifetime'] as const;
@@ -205,6 +215,17 @@ function WatchShot({ src, alt, className }: { src: string; alt: string; classNam
     <div className={cn('watch-frame', className)}>
       <div className="watch-screen">
         <Image src={src} alt={alt} fill sizes="200px" className="object-cover" />
+      </div>
+    </div>
+  );
+}
+
+/** An iPad, landscape: the screenshot inside a dark bezel drawn in CSS. */
+function TabletShot({ src, alt }: { src: string; alt: string }) {
+  return (
+    <div className="rounded-[26px] bg-[#1c1f24] p-[2.2%] shadow-[0_30px_60px_rgba(15,23,42,0.30)] ring-1 ring-black/40">
+      <div className="relative aspect-[4/3] overflow-hidden rounded-[16px] bg-black">
+        <Image src={src} alt={alt} fill sizes="(min-width: 1024px) 560px, 92vw" className="object-cover" />
       </div>
     </div>
   );
@@ -512,6 +533,11 @@ type Chip = { key: string; icon?: IconType; image?: string; round?: boolean; col
 
 // Small notes around the hero's phone, three for each scene, each about what that scene shows; their words are the copy's.
 const sceneChips: Record<SceneKey, Chip[]> = {
+  coach: [
+    { key: 'cheer', image: 'coach-pippo', color: '#ff9f0a' },
+    { key: 'next', icon: HiLightningBolt, color: '#ff9f0a' },
+    { key: 'free', icon: HiHeart, color: '#ff375f' },
+  ],
   habits: [
     { key: 'streak', image: 'medal-silver', round: true, color: '#8a8f98' },
     { key: 'tap', icon: HiCheck, color: '#2a9d4b' },
@@ -671,6 +697,7 @@ function PausableShot({
 // On small screens each scene's line is said by one of the coaches, in its own voice.
 // On small screens each scene's line is said by one of the coaches, in its own voice.
 const sceneCoaches: Record<SceneKey, { coach: string; file: string }> = {
+  coach: { coach: 'Pippo', file: 'coach-pippo' },
   habits: { coach: 'Taisu', file: 'coach-taisu' },
   fasting: { coach: 'Wren', file: 'coach-wren' },
   breathing: { coach: 'Moss', file: 'coach-moss' },
@@ -893,33 +920,78 @@ function SceneCarousel({ index, onChoose }: { index: number; onChoose: (index: n
 function CoachesStrip() {
   const { t } = useHome();
   return (
-    <motion.div {...reveal} className="mx-auto mt-8 max-w-6xl rounded-[28px] border border-white/10 bg-white/[0.05] p-6 backdrop-blur sm:p-8">
-      <div className="grid gap-6 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
-        <div>
-          <h3 className="text-2xl font-extrabold tracking-tight sm:text-3xl">{t.coaches.title}</h3>
-          <p className="mt-2 text-base leading-7 text-white/80">{t.coaches.body}</p>
-        </div>
-        <div className="grid grid-cols-3 gap-2 sm:grid-cols-6 sm:gap-3">
-          {coaches.map((coach, index) => (
-            <motion.figure
-              key={coach.name}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.4, delay: index * 0.06 }}
-              whileHover={{ y: -6, rotate: index % 2 ? 3 : -3 }}
-              className="text-center"
-            >
-              <Image src={shot(coach.file)} alt={t.coaches.alt.replace('{name}', coach.name)} width={320} height={293} className="h-auto w-full rounded-2xl" />
-              <figcaption className="mt-2 flex flex-col items-center gap-1 text-sm font-extrabold">
-                {coach.name}
-                {coach.free ? <FreeTag /> : <ProTag />}
-              </figcaption>
-            </motion.figure>
-          ))}
-        </div>
+    <motion.div {...reveal} className="mx-auto mt-10 max-w-6xl rounded-[28px] border border-[#ffd8a8] bg-white/70 p-6 backdrop-blur dark:border-white/10 dark:bg-white/[0.05] sm:p-8">
+      <div className="mx-auto max-w-2xl text-center">
+        <h3 className="text-2xl font-extrabold tracking-tight text-[#15181c] dark:text-white sm:text-3xl">{t.coaches.title}</h3>
+        <p className="mt-2 text-base leading-7 text-slate-700 dark:text-white/80">{t.coaches.body}</p>
+      </div>
+      <div className="mt-6 grid grid-cols-3 gap-2 sm:grid-cols-5 sm:gap-3 lg:grid-cols-9">
+        {[...coaches, { name: t.coaches.yours, file: 'coach-yours', free: false, yours: true }].map((coach, index) => (
+          <motion.figure
+            key={coach.file}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.4, delay: index * 0.05 }}
+            whileHover={{ y: -6, rotate: index % 2 ? 3 : -3 }}
+            className="text-center"
+          >
+            <Image
+              src={shot(coach.file)}
+              alt={'yours' in coach ? t.coaches.yoursAlt : t.coaches.alt.replace('{name}', coach.name)}
+              width={320}
+              height={293}
+              className="h-auto w-full rounded-2xl"
+            />
+            <figcaption className="mt-2 flex flex-col items-center gap-1 text-sm font-extrabold text-[#15181c] dark:text-white">
+              {coach.name}
+              {coach.free ? <FreeTag /> : <ProTag />}
+            </figcaption>
+          </motion.figure>
+        ))}
       </div>
     </motion.div>
+  );
+}
+
+/** 2.1's headline: the coach, by the tab bar, on the Home Screen and on the wrist. */
+function CoachSection() {
+  const { t } = useHome();
+  return (
+    <section id="coach" className="relative isolate scroll-mt-16 overflow-hidden bg-[linear-gradient(180deg,#fff6ea_0%,#f8fbff_100%)] dark:bg-[linear-gradient(180deg,#1d130a_0%,#07111c_100%)]">
+      <Feature
+        id="coach-intro"
+        className="pb-4 lg:pb-6"
+        eyebrow={t.coach.eyebrow}
+        accent="#d9730d"
+        title={t.coach.title}
+        body={t.coach.body}
+        points={t.coach.points}
+        visual={
+          <div className="relative">
+            <PhonePair
+              tint="bg-[#ff9f0a]/25"
+              back={{ src: shot('coach-tabbar'), alt: t.coach.alts.tabBar }}
+              front={{ src: shot('coach-sheet'), alt: t.coach.alts.sheet }}
+            />
+            <motion.div
+              className="absolute -bottom-6 -left-2 hidden sm:block"
+              initial={{ opacity: 0, rotate: -14, y: 30 }}
+              whileInView={{ opacity: 1, rotate: -6, y: 0 }}
+              viewport={{ once: true, amount: 0.4 }}
+              transition={{ type: 'spring', stiffness: 95, damping: 15, delay: 0.2 }}
+            >
+              <WatchShot src={shot('watch-coach')} alt={t.coach.alts.watch} className="!w-[150px]" />
+            </motion.div>
+          </div>
+        }
+      >
+        <ProList items={t.coach.pro} />
+      </Feature>
+      <div className="relative px-4 pb-12 sm:px-6 lg:pb-16">
+        <CoachesStrip />
+      </div>
+    </section>
   );
 }
 
@@ -952,7 +1024,7 @@ function MedalsSection() {
   );
 }
 
-const tileIcons: IconType[] = [HiDeviceMobile, HiTemplate, HiMicrophone, HiHeart, HiCloud, HiLightningBolt];
+const tileIcons: IconType[] = [HiDeviceMobile, HiDeviceTablet, HiTemplate, HiMicrophone, HiHeart, HiCloud];
 
 function EverywhereSection() {
   const { t } = useHome();
@@ -965,16 +1037,16 @@ function EverywhereSection() {
           <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#075cb5] dark:text-[#7bdcff]">{t.everywhere.eyebrow}</p>
           <h2 className="mt-3 text-4xl font-extrabold leading-[1.05] tracking-tight text-[#15181c] dark:text-white sm:text-5xl">{t.everywhere.title}</h2>
         </motion.div>
-        <div className="mt-8 grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
-          <div className="relative mx-auto h-[330px] w-full max-w-[360px]">
-            <motion.div className="absolute left-2 top-0" initial={{ opacity: 0, rotate: -14, y: 30 }} whileInView={{ opacity: 1, rotate: -6, y: 0 }} viewport={{ once: true, amount: 0.4 }} transition={{ type: 'spring', stiffness: 95, damping: 15 }}>
-              <WatchShot src={shot('watch-today')} alt={t.everywhere.watchTodayAlt} />
+        <div className="mt-8 grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+          <div className="relative mx-auto w-full max-w-[560px] pb-10">
+            <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.3 }} transition={{ type: 'spring', stiffness: 90, damping: 16 }}>
+              <TabletShot src={shot('ipad-home')} alt={t.everywhere.ipadAlt} />
             </motion.div>
-            <motion.div className="absolute bottom-0 right-2" initial={{ opacity: 0, rotate: 16, y: 40 }} whileInView={{ opacity: 1, rotate: 6, y: 0 }} viewport={{ once: true, amount: 0.4 }} transition={{ type: 'spring', stiffness: 95, damping: 15, delay: 0.12 }}>
-              <WatchShot src={shot('watch-water')} alt={t.everywhere.watchWaterAlt} />
+            <motion.div className="absolute -bottom-2 -right-2 sm:-right-6" initial={{ opacity: 0, rotate: 16, y: 40 }} whileInView={{ opacity: 1, rotate: 6, y: 0 }} viewport={{ once: true, amount: 0.4 }} transition={{ type: 'spring', stiffness: 95, damping: 15, delay: 0.15 }}>
+              <WatchShot src={shot('watch-today')} alt={t.everywhere.watchTodayAlt} className="!w-[130px] sm:!w-[160px]" />
             </motion.div>
           </div>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-2">
             {tiles.map((tile) => {
               const Icon = tile.icon;
               return (
@@ -1217,6 +1289,7 @@ export default function HomePage({ locale }: { locale: Locale }) {
 
         <Header />
         <Hero />
+        <CoachSection />
         <Feature
           id="habits"
           className="bg-white dark:bg-[#0a1522]"
@@ -1295,9 +1368,6 @@ export default function HomePage({ locale }: { locale: Locale }) {
               items={t.fasting.pro}
             />
           </Feature>
-          <div className="relative px-4 pb-12 sm:px-6 lg:pb-16">
-            <CoachesStrip />
-          </div>
         </section>
         <Feature
           id="breathing"
