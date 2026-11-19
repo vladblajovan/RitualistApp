@@ -26,6 +26,40 @@ Versioning:
 Item `key`s are stable identifiers. Keep a key when an item is reworded; use a
 new key when an item is replaced by something different.
 
+## [3.3.0] - 2026-11-19
+
+Checked against Ritualist 2.1 (main at c9d82ccd4: the coach app-wide, the
+Apple Watch app rebuilt, iPad layouts, Ramadan, Times a Day, Settings → Home).
+
+### Added
+
+- `personalize/yourCoach`: the coach's round button beside the tabs, the coach sheet, touch and hold for Settings, Switch, Hide; Your Coach's Show in Tab Bar, Greet When Opened, Speak Up with Fades After, Use Apple Intelligence.
+- `personalize/chooseCoach`: Taisu and Pippo free, the other coaches with Pro; Create Coach (Pro), Suggest From a Photo on iOS 27; No Character.
+- `trackingHabits/habitStats`: a habit's Stats page, its four cards chosen with Edit; All Time with Pro, a year on the free plan.
+- `timedHabits/ramadan`: dawn to sunset where you are, Ramadan Times (place, method, Dawn and Sunset, First Day of Ramadan), suhoor reminder and iftar alert.
+- `insights/yearInReview`: the For You card from 15 December to 31 January (Pro).
+- `healthAndConnectivity/ipad`: months side by side, more columns, Settings split, the coach's own button.
+
+### Changed
+
+- `gettingStarted/appTour`, `habitsGallery`, `createHabit`: the coach's round button replaces ✦; the gallery opens from the coach sheet's Gallery or from New Habit; Home's + opens New Habit.
+- `gettingStarted/firstSteps`: Meet Your Coach in onboarding (Skip keeps Taisu); Settings → Tutorial.
+- `gettingStarted/trackingTypes`, `trackingHabits/logHabit`, `reminders/timeReminders`: Check habits up to 8 Times a Day; the ring's tap and hold; undo of the last tap; reminders due together arrive as one notification, each habit logged from it.
+- `gettingStarted/timeOfDay`: drag a habit to another part of the day, or Move To.
+- `gettingStarted/freeAndPro`: Taisu and Pippo free; Create Coach, all history, Year in Review and app icons with Pro; Lifetime "pay once, Pro forever", the same Pro as Monthly and Annual.
+- `trackingHabits/homeScreen`, `trackingHabits/streaks`, `personalize/customizeHome`: Settings → Home (was Customize Home), Habit Cards' Streak Indicator and Card Size, Advanced → Indicators.
+- `trackingHabits/quickActions`, `gettingStarted/categories`: the path is Settings → Home.
+- `timedHabits/fasting`: Two Meals 20:4, OMAD 23:1 and Ramadan among the protocols.
+- `timedHabits/fastingCoach`: the coach is chosen in Settings → Your Coach; Gather Insights; no longer lists the six coaches (see `personalize/chooseCoach`).
+- `challenges/achievements`: a fasting medal for every fast length.
+- `healthAndConnectivity/appleHealth`: workouts, daylight, food and drink measures; past days brought in (a year free, all with Pro).
+- `healthAndConnectivity/appleWatch`: rewritten for the new Watch app (Today, Coach, Challenges, complications, Siri, Watch Settings, Sync pending).
+- `healthAndConnectivity/widgets`: the Your Coach widget and Settings → Widgets.
+- `personalize/assistants`: Your Coach among the assistants.
+- `personalize/preferences`: App Icon; the offer to rename gallery habits after a change of language.
+- `tips/helpAndFeedback`: Tutorial under About.
+- `insights/aboutYou`: the evidence is under "What it's based on", as the app now names it.
+
 ## [3.2.0] - 2026-11-13
 
 Checked against Ritualist 2.1 (main, Italian added to the app).
