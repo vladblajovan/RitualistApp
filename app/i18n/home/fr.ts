@@ -71,7 +71,7 @@ const fr: HomeCopy = {
       tabBar: 'L’accueil avec le coach près de la barre d’onglets, qui dit ce qu’il reste aujourd’hui',
       watch: 'Apple Watch : la page du coach avec la prochaine habitude',
     },
-    pro: ['Six coachs de plus, dont Ollie le hibou', 'Crée ton propre coach : son animal, son pelage, son nom et ses traits', 'Des encouragements et des notes tirés de tes jeûnes, avec sa voix'],
+    pro: ['Six coachs de plus au choix, en plus de Taisu et Pippo, gratuits', 'Crée ton propre coach : son animal, son pelage, son nom et ses traits', 'Des encouragements et des notes tirés de tes jeûnes, avec sa voix'],
   },
   habits: {
     eyebrow: 'Chaque jour',

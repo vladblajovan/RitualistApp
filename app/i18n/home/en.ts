@@ -72,7 +72,7 @@ const en = {
       tabBar: 'Home with the coach by the tab bar, saying what is left today',
       watch: 'Apple Watch: the coach page with the next habit to log',
     },
-    pro: ['Six more coaches, Ollie the owl among them', 'Create a coach of your own: its animal, coat, name and traits', 'Pep talks and notes from your own fasts, in its voice'],
+    pro: ['Six more coaches to choose from, beyond free Taisu and Pippo', 'Create a coach of your own: its animal, coat, name and traits', 'Pep talks and notes from your own fasts, in its voice'],
   },
   habits: {
     eyebrow: 'Every day',

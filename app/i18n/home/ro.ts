@@ -71,7 +71,7 @@ const ro: HomeCopy = {
       tabBar: 'Acasă, cu antrenorul lângă bara de file spunând ce a mai rămas azi',
       watch: 'Apple Watch: pagina antrenorului cu următorul obicei',
     },
-    pro: ['Încă șase antrenori, printre ei Ollie, bufnița', 'Creează-ți propriul antrenor: animalul, blana, numele și trăsăturile', 'Încurajări și note din propriile tale posturi, cu vocea lui'],
+    pro: ['Încă șase antrenori din care să alegi, pe lângă Taisu și Pippo, gratuiți', 'Creează-ți propriul antrenor: animalul, blana, numele și trăsăturile', 'Încurajări și note din propriile tale posturi, cu vocea lui'],
   },
   habits: {
     eyebrow: 'În fiecare zi',

@@ -71,7 +71,7 @@ const de: HomeCopy = {
       tabBar: 'Home mit dem Coach an der Tab-Leiste, der sagt, was heute noch offen ist',
       watch: 'Apple Watch: die Coach-Seite mit der nächsten Gewohnheit',
     },
-    pro: ['Sechs weitere Coaches, darunter Ollie, die Eule', 'Erstelle deinen eigenen Coach: Tier, Fell, Name und Eigenschaften', 'Zuspruch und Notizen aus deinen eigenen Fasten, mit seiner Stimme'],
+    pro: ['Sechs weitere Coaches zur Wahl, neben den kostenlosen Taisu und Pippo', 'Erstelle deinen eigenen Coach: Tier, Fell, Name und Eigenschaften', 'Zuspruch und Notizen aus deinen eigenen Fasten, mit seiner Stimme'],
   },
   habits: {
     eyebrow: 'Jeden Tag',

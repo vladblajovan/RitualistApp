@@ -71,7 +71,7 @@ const it: HomeCopy = {
       tabBar: 'La Home con il coach accanto alla barra dei pannelli, che dice cosa manca oggi',
       watch: 'Apple Watch: la pagina del coach con la prossima abitudine',
     },
-    pro: ['Sei coach in più, tra cui Ollie il gufo', 'Crea il tuo coach: animale, pelo, nome e tratti', 'Incoraggiamenti e note dai tuoi digiuni, con la sua voce'],
+    pro: ['Sei coach in più tra cui scegliere, oltre a Taisu e Pippo, gratuiti', 'Crea il tuo coach: animale, pelo, nome e tratti', 'Incoraggiamenti e note dai tuoi digiuni, con la sua voce'],
   },
   habits: {
     eyebrow: 'Ogni giorno',
