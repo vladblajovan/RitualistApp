@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 });
 
 const siteUrl = "https://vladblajovan.github.io/RitualistApp";
-const socialPreviewImageUrl = `${siteUrl}/og-image-20261109.png`;
+const socialPreviewImageUrl = `${siteUrl}/og-image-20261123.png`;
 
 export const metadata: Metadata = {
   title: "Ritualist: Habits, Fasting and Breathing for iPhone",
@@ -84,6 +84,31 @@ export default function RootLayout({
         <script
           dangerouslySetInnerHTML={{
             __html: `
+              (function() {
+                // A visitor's language, before the page paints: on an English page of the site (not the
+                // User Guide, which the app opens with ?lang=), a language picked from the menu wins,
+                // and on a first visit the browser's own languages choose one of the site's six.
+                var base = '/RitualistApp';
+                var codes = ['en', 'de', 'es', 'fr', 'it', 'ro'];
+                var pages = ['', '/support', '/privacy', '/privacy-choices', '/terms', '/roadmap'];
+                var path = location.pathname;
+                if (path.indexOf(base) !== 0) return;
+                path = path.slice(base.length).replace(/[/]+$/, '');
+                if (pages.indexOf(path) < 0) return;
+                var target = null;
+                try {
+                  var chosen = localStorage.getItem('ritualist-locale');
+                  if (codes.indexOf(chosen) >= 0) target = chosen;
+                } catch (e) {}
+                if (!target) {
+                  var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en'];
+                  for (var i = 0; i < langs.length && !target; i++) {
+                    var code = String(langs[i]).toLowerCase().split(/[-_]/)[0];
+                    if (codes.indexOf(code) >= 0) target = code;
+                  }
+                }
+                if (target && target !== 'en') location.replace(base + '/' + target + path + '/' + location.search + location.hash);
+              })();
               if ('scrollRestoration' in history) {
                 history.scrollRestoration = 'manual';
               }

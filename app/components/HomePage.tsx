@@ -1,9 +1,11 @@
 'use client';
 
 import type { IconType } from 'react-icons';
-import { FaApple, FaInstagram } from 'react-icons/fa';
+import { BsSmartwatch } from 'react-icons/bs';
+import { FaApple, FaInstagram, FaPaw } from 'react-icons/fa';
 import {
   HiBell,
+  HiChartBar,
   HiCheck,
   HiChevronDown,
   HiChevronLeft,
@@ -22,7 +24,10 @@ import {
   HiPlay,
   HiSparkles,
   HiSun,
+  HiStar,
   HiTemplate,
+  HiTranslate,
+  HiViewGrid,
   HiX,
 } from 'react-icons/hi';
 import { AnimatePresence, MotionConfig, motion, useReducedMotion } from 'framer-motion';
@@ -31,7 +36,7 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { createContext, useContext, useEffect, useRef, useState } from 'react';
 import CookieSettingsButton from './CookieSettingsButton';
-import LanguageSwitcher from './LanguageSwitcher';
+import LanguageSwitcher, { LanguageLinks } from './LanguageSwitcher';
 import LocaleSetup from './LocaleSetup';
 import RichText from './RichText';
 import { trackEvent } from '../lib/analytics';
@@ -210,6 +215,32 @@ function PhoneShot({ src, alt, className, priority = false }: { src: string; alt
   );
 }
 
+/**
+ * A phone whose frame stays put while its screen changes: every screen sits stacked inside the one
+ * frame, and only the current one is shown, so a change is a crossfade of the screen alone.
+ * Stacking them also loads each screen ahead of its turn, so none fades in half-drawn.
+ */
+function FadingPhoneShot({ shots, index, priority = false }: { shots: Shot[]; index: number; priority?: boolean }) {
+  return (
+    <div className="iphone-frame">
+      <div className="iphone-screen">
+        {shots.map((item, shotIndex) => (
+          <motion.div
+            key={item.src}
+            className="absolute inset-0"
+            initial={false}
+            animate={{ opacity: shotIndex === index ? 1 : 0 }}
+            transition={{ duration: 0.6, ease: 'easeInOut' }}
+            aria-hidden={shotIndex !== index}
+          >
+            <Image src={item.src} alt={shotIndex === index ? item.alt : ''} fill priority={priority && shotIndex === 0} sizes="330px" className="object-cover" />
+          </motion.div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function WatchShot({ src, alt, className }: { src: string; alt: string; className?: string }) {
   return (
     <div className={cn('watch-frame', className)}>
@@ -246,20 +277,9 @@ function CyclingPhone({ shots, intervalMs = 3600 }: { shots: Shot[]; intervalMs?
     return () => window.clearTimeout(timer);
   }, [index, paused, reduceMotion, multiple, shots.length, intervalMs]);
 
-  const current = shots[index];
   const phone = (
     <div className="relative">
-      <AnimatePresence mode="popLayout" initial={false}>
-        <motion.div
-          key={current.src}
-          initial={{ opacity: 0, x: 24 }}
-          animate={{ opacity: 1, x: 0 }}
-          exit={{ opacity: 0, x: -24 }}
-          transition={{ duration: 0.45, ease: 'easeOut' }}
-        >
-          <PhoneShot src={current.src} alt={current.alt} />
-        </motion.div>
-      </AnimatePresence>
+      <FadingPhoneShot shots={shots} index={index} />
       {multiple && (
         <div className="absolute -bottom-6 left-0 right-0 flex justify-center gap-1.5" aria-hidden>
           {shots.map((item, dotIndex) => (
@@ -460,7 +480,7 @@ function Header() {
       <nav className="mx-auto flex w-full max-w-6xl items-center justify-between px-4 py-2.5 sm:px-6" aria-label={t.primaryNav}>
         <a href="#top" onClick={() => track('nav_click', 'navigation', 'logo')} className="flex items-center gap-2.5">
           <Image src="/brand-icon-128.png" alt="" width={36} height={36} className="rounded-[9px]" priority />
-          <span className="text-lg font-extrabold tracking-tight text-[#15181c] dark:text-white">Ritualist</span>
+          <span className="text-lg font-extrabold tracking-tight text-[#15181c] dark:text-white max-[399px]:sr-only">Ritualist</span>
         </a>
 
         <div className="hidden items-center gap-6 lg:flex">
@@ -476,8 +496,8 @@ function Header() {
           ))}
         </div>
 
-        <div className="flex items-center gap-2">
-          <LanguageSwitcher className="hidden sm:inline-flex" />
+        <div className="flex items-center gap-1.5 sm:gap-2">
+          <LanguageSwitcher menuClassName="absolute right-0 top-full mt-2 max-sm:fixed max-sm:right-3 max-sm:top-[60px] max-sm:mt-0" />
           <AppStoreBadge placement="nav" size="small" />
           <button
             type="button"
@@ -514,9 +534,6 @@ function Header() {
                   {t.nav[item.key]}
                 </a>
               ))}
-              <div className="px-3 py-3 sm:hidden">
-                <LanguageSwitcher />
-              </div>
             </div>
           </motion.div>
         )}
@@ -534,7 +551,7 @@ type Chip = { key: string; icon?: IconType; image?: string; round?: boolean; col
 // Small notes around the hero's phone, three for each scene, each about what that scene shows; their words are the copy's.
 const sceneChips: Record<SceneKey, Chip[]> = {
   coach: [
-    { key: 'cheer', image: 'coach-pippo', color: '#ff9f0a' },
+    { key: 'cheer', image: 'coach-taisu', color: '#ff9f0a' },
     { key: 'next', icon: HiLightningBolt, color: '#ff9f0a' },
     { key: 'free', icon: HiHeart, color: '#ff375f' },
   ],
@@ -697,8 +714,8 @@ function PausableShot({
 // On small screens each scene's line is said by one of the coaches, in its own voice.
 // On small screens each scene's line is said by one of the coaches, in its own voice.
 const sceneCoaches: Record<SceneKey, { coach: string; file: string }> = {
-  coach: { coach: 'Pippo', file: 'coach-pippo' },
-  habits: { coach: 'Taisu', file: 'coach-taisu' },
+  coach: { coach: 'Taisu', file: 'coach-taisu' },
+  habits: { coach: 'Pippo', file: 'coach-pippo' },
   fasting: { coach: 'Wren', file: 'coach-wren' },
   breathing: { coach: 'Moss', file: 'coach-moss' },
   places: { coach: 'Pip', file: 'coach-pip' },
@@ -738,6 +755,7 @@ function Hero() {
   const [paused, setPaused] = useState(false);
   const reduceMotion = useReducedMotion();
   const scene = scenes[index];
+  const heroShots = scenes.map((item) => ({ src: shot(item.screen), alt: t.scenes[item.key].alt }));
 
   useEffect(() => {
     if (reduceMotion || paused) return;
@@ -777,6 +795,15 @@ function Hero() {
             </div>
             <p className="text-sm font-bold text-white/85">{t.heroKicker}</p>
           </div>
+          <a
+            href="#whats-new"
+            onClick={() => track('whats_new_click', 'engagement', 'hero')}
+            className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 py-1 pl-1 pr-3 text-[13px] font-semibold text-white/90 backdrop-blur transition hover:bg-white/20 lg:mb-0 lg:mt-5"
+          >
+            <span className="rounded-full bg-[#ff9f0a] px-2 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-[#3d2300]">2.1</span>
+            {t.whatsNew.heroBadge}
+            <HiChevronRight className="h-4 w-4" aria-hidden />
+          </a>
           <h1 className="text-[2rem] font-extrabold leading-[1.05] tracking-tight text-white min-[400px]:text-[2.2rem] sm:text-5xl lg:mt-5 lg:text-[3.5rem] xl:text-[3.75rem]">
             <span className="block text-[0.82em]">{t.heroLine1}</span>
             <span className="block bg-gradient-to-r from-[#6fb1ff] via-[#d08cff] to-[#ffb27a] bg-clip-text text-transparent">{t.heroLine2}</span>
@@ -790,17 +817,7 @@ function Hero() {
         <div className="relative mx-auto w-full max-w-[420px] pt-6 lg:max-w-[480px] lg:pt-0">
         <div className="relative w-full">
           <PausableShot paused={paused} onToggle={() => setPaused((value) => !value)}>
-            <AnimatePresence mode="popLayout" initial={false}>
-              <motion.div
-                key={scene.key}
-                initial={{ opacity: 0, x: 40, rotate: 4 }}
-                animate={{ opacity: 1, x: 0, rotate: 0 }}
-                exit={{ opacity: 0, x: -40, rotate: -4 }}
-                transition={{ duration: 0.45, ease: 'easeOut' }}
-              >
-                <PhoneShot src={shot(scene.screen)} alt={t.scenes[scene.key].alt} priority={index === 0} />
-              </motion.div>
-            </AnimatePresence>
+            <FadingPhoneShot shots={heroShots} index={index} priority />
           </PausableShot>
           <FloatingChips sceneKey={scene.key} />
         </div>
@@ -916,6 +933,58 @@ function SceneCarousel({ index, onChoose }: { index: number; onChoose: (index: n
 }
 
 // MARK: - Sections
+
+// The app's own What's New for 2.1, item by item, with its icons and colors.
+const whatsNewIcons: { icon: IconType; color: string }[] = [
+  { icon: FaPaw, color: '#ff9500' },
+  { icon: HiViewGrid, color: '#0a84ff' },
+  { icon: HiMoon, color: '#5e5ce6' },
+  { icon: HiHeart, color: '#ff3b30' },
+  { icon: HiChartBar, color: '#32ade6' },
+  { icon: HiLocationMarker, color: '#34c759' },
+  { icon: BsSmartwatch, color: '#30b0c7' },
+  { icon: HiDeviceTablet, color: '#ff2d55' },
+  { icon: HiTranslate, color: '#34c759' },
+  { icon: HiStar, color: '#af52de' },
+];
+
+function WhatsNewSection() {
+  const { t } = useHome();
+  return (
+    <section id="whats-new" className="scroll-mt-16 bg-[#f8fbff] px-4 py-12 dark:bg-[#07111c] sm:px-6 lg:py-16">
+      <div className="mx-auto max-w-6xl">
+        <motion.div {...reveal} className="mx-auto max-w-2xl text-center">
+          <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#d9730d] dark:text-[#ffb27a]">{t.whatsNew.eyebrow}</p>
+          <h2 className="mt-3 text-4xl font-extrabold leading-[1.05] tracking-tight text-[#15181c] dark:text-white sm:text-5xl">{t.whatsNew.title}</h2>
+          <p className="mt-4 text-lg leading-8 text-slate-700 dark:text-slate-200">{t.whatsNew.body}</p>
+        </motion.div>
+        <ul className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+          {t.whatsNew.items.map((item, index) => {
+            const { icon: Icon, color } = whatsNewIcons[index] ?? whatsNewIcons[0];
+            return (
+              <motion.li
+                key={item.title}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ duration: 0.4, delay: (index % 5) * 0.06 }}
+                className="flex gap-3 rounded-2xl border border-slate-200 bg-white p-4 dark:border-white/10 dark:bg-[#101b2a] lg:flex-col"
+              >
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-white" style={{ background: color }}>
+                  <Icon className="h-[18px] w-[18px]" aria-hidden />
+                </span>
+                <span className="min-w-0">
+                  <h3 className="text-base font-bold leading-6 text-[#15181c] dark:text-white">{item.title}</h3>
+                  <p className="mt-1 text-sm leading-6 text-slate-600 dark:text-slate-300">{item.body}</p>
+                </span>
+              </motion.li>
+            );
+          })}
+        </ul>
+      </div>
+    </section>
+  );
+}
 
 function CoachesStrip() {
   const { t } = useHome();
@@ -1227,6 +1296,7 @@ function Footer() {
           <p className="mt-4 max-w-md text-sm leading-6 text-slate-700 dark:text-slate-200">
             {t.footer.tagline}
           </p>
+          <LanguageLinks className="-ml-1 mt-5" />
           <p className="mt-5 text-xs text-slate-600 dark:text-slate-300">{t.footer.copyright}</p>
         </div>
         <div className="grid grid-cols-3 gap-6 sm:gap-8">
@@ -1265,9 +1335,6 @@ function Footer() {
             <div className="mt-4">
               <CookieSettingsButton />
             </div>
-            <div className="mt-4">
-              <LanguageSwitcher />
-            </div>
           </div>
         </div>
       </div>
@@ -1289,6 +1356,7 @@ export default function HomePage({ locale }: { locale: Locale }) {
 
         <Header />
         <Hero />
+        <WhatsNewSection />
         <CoachSection />
         <Feature
           id="habits"

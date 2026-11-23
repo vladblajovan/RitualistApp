@@ -41,7 +41,7 @@ export const siteCopy: Record<Locale, SiteCopy> = {
     privacyChoices: 'Your Privacy Choices',
     rights: 'All rights reserved.',
     cookieSettings: 'Cookie Settings',
-    cookieNotice: 'We use cookies for anonymous site analytics to understand how visitors interact with our site.',
+    cookieNotice: 'This site uses cookies for anonymous analytics that show how visitors use it.',
     accept: 'Accept',
     decline: 'Decline',
     lastUpdated: 'Last updated',

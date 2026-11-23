@@ -5,7 +5,7 @@ import { homeCopy } from '.';
 /** The home page's title, description and social card in a language, with its other languages linked. */
 export function homeMetadata(locale: Locale): Metadata {
   const meta = homeCopy[locale].meta;
-  const image = `${siteUrl}/og-image-20261109.png`;
+  const image = `${siteUrl}/og-image-20261123.png`;
   const languages = Object.fromEntries(locales.map((code) => [code, `${siteUrl}${localePath(code, '/')}${code === 'en' ? '' : '/'}`]));
   return {
     title: meta.title,
