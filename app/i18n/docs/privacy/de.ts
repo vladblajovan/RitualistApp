@@ -4,14 +4,14 @@ const doc: Doc = {
   metaTitle: 'Datenschutzerklärung - Ritualist',
   metaDescription: 'Datenschutzerklärung der Gewohnheits-App Ritualist.',
   title: 'Datenschutzerklärung',
-  updated: '10. November 2026',
+  updated: '5. Dezember 2026',
   legal: true,
   sections: [
     {
       title: 'Einleitung',
       blocks: [
         { p: 'Ritualist („wir“, „unser“ oder „uns“) schützt deine Privatsphäre. Diese Datenschutzerklärung erklärt, wie wir deine Informationen erheben, nutzen und schützen, wenn du unsere iOS-App verwendest.' },
-        { note: '**Das Wichtigste:** Ritualist ist auf Datenschutz ausgelegt. Deine Gewohnheitsdaten bleiben auf deinem Gerät und in deinem persönlichen iCloud-Account. Wir haben keinen Zugriff auf deine Daten. Die einzigen Ausnahmen sind anonyme Nutzungsanalysen, die nie etwas enthalten, das du schreibst, und minimale, nicht identifizierende Zeitangaben für Live-Aktivitäten beim Fasten, beide unten beschrieben.' },
+        { note: '**Das Wichtigste:** Ritualist ist auf Datenschutz ausgelegt. Deine Gewohnheitsdaten bleiben auf deinem Gerät und in deinem persönlichen iCloud-Account. Wir haben keinen Zugriff auf deine Daten. Die einzigen Ausnahmen sind anonyme Nutzungsanalysen, die nie etwas enthalten, das du schreibst, und minimale, nicht identifizierende Zeitangaben für Live-Aktivitäten beim Fasten, beide unten beschrieben. Um das Wetter zu zeigen, fragt die App bei Apple Weather die Vorhersage für deinen ungefähren Standort ab; siehe „Wetter“ unten.' },
       ],
     },
     {
@@ -21,7 +21,7 @@ const doc: Doc = {
         {
           ul: [
             '**Profilangaben:** Name, Profilbild, Geschlecht und Altersgruppe (alle optional)',
-            '**Gewohnheitsdaten:** Gewohnheiten, die du anlegst, mit Namen, Zeitplänen, Erinnerungen und Erledigungen',
+            '**Gewohnheitsdaten:** Gewohnheiten, Aufgaben und Rituale, die du anlegst, mit Namen, Zeitplänen, Erinnerungen und Erledigungen',
             '**Kategorien:** eigene Kategorien, mit denen du deine Gewohnheiten ordnest',
           ],
         },
@@ -29,6 +29,7 @@ const doc: Doc = {
         {
           ul: [
             '**Standortdaten:** nur wenn du ortsbezogene Erinnerungen für bestimmte Gewohnheiten aktivierst. Wir nutzen Geofencing, um Erinnerungen auszulösen, wenn du an festgelegten Orten ankommst oder sie verlässt.',
+            '**Standorte fürs Wetter:** Wenn du den Standortzugriff erlaubt hast, werden dein ungefährer Standort und die ungefähren Koordinaten deiner gespeicherten Orte an Apple Weather gesendet, um das Wetter zu zeigen. Siehe „Wetter“ unten.',
             '**Zeiten für Live-Aktivitäten beim Fasten:** Läuft eine Live-Aktivität für ein Fasten, sendet die App ein Push-Token der Live-Aktivität sowie Start- und Zielzeit des Fastens an unser Backend, damit Sperrbildschirm, Dynamic Island und Apple Watch pünktlich aktualisiert werden. Siehe „Aktualisierungen von Live-Aktivitäten“ unten.',
             '**Anonyme Nutzungsdaten:** Wir erheben anonyme Daten zur Nutzung des Produkts (etwa welche Bildschirme besucht und welche Funktionen genutzt werden), Leistung und Diagnose der App, Abo- und Kaufereignisse sowie einen ungefähren Standort (Land und Stadt), abgeleitet aus deiner IP-Adresse, um zu verstehen, wie die App genutzt wird, und sie zu verbessern. Diese Daten sind nicht mit deiner Identität verknüpft. Details im Abschnitt „Analysen“ unten.',
           ],
@@ -67,13 +68,13 @@ const doc: Doc = {
     {
       title: 'Standortdaten',
       blocks: [
-        { p: 'Ritualist fragt nur dann nach Standortzugriff, wenn du ortsbezogene Erinnerungen für deine Gewohnheiten einrichtest.' },
+        { p: 'Ritualist fragt nur dann nach Standortzugriff, wenn du ortsbezogene Erinnerungen für deine Gewohnheiten einrichtest. Hast du ihn erlaubt, nutzt die App deinen Standort auch, um das Wetter zu zeigen; nur fürs Wetter fragt sie nie nach Standortzugriff.' },
         { h3: 'Wie wir den Standort nutzen' },
         {
           ul: [
             'Um dich an Gewohnheiten zu erinnern, wenn du an bestimmten Orten ankommst oder sie verlässt',
             'Die Standortüberwachung geschieht vollständig auf dem Gerät, über die Geofencing-Schnittstellen von Apple',
-            'Deine gespeicherten Orte und Ortserinnerungen werden nie an uns oder Dritte gesendet. Wie deine übrigen Daten werden sie nur über deinen persönlichen iCloud-Account synchronisiert',
+            'Deine gespeicherten Orte und Ortserinnerungen werden nie an uns gesendet. Wie deine übrigen Daten werden sie nur über deinen persönlichen iCloud-Account synchronisiert. Nur die ungefähren Koordinaten eines Orts gehen an Apple Weather, um sein Wetter zu zeigen (siehe „Wetter“ unten)',
             'Analysen können einen ungefähren Standort (Land und Stadt) aus deiner IP-Adresse erfassen, nie deinen genauen Standort; siehe „Analysen“ unten',
           ],
         },
@@ -83,6 +84,36 @@ const doc: Doc = {
             'Der Standortzugriff ist optional und lässt sich jederzeit in den iOS-Einstellungen ausschalten',
             'Du kannst ortsbezogene Erinnerungen bei einzelnen Gewohnheiten entfernen',
             'Wir unterstützen die Berechtigungen „Beim Verwenden der App“ und „Immer“, wie du es möchtest',
+          ],
+        },
+      ],
+    },
+    {
+      title: 'Wetter',
+      blocks: [
+        { p: 'Ritualist zeigt das aktuelle Wetter hinter den Kopfzeilen der App und unter Meine Orte, mit Apple Weather (WeatherKit). Wetteranfragen gehen direkt von deinem Gerät an Apple; sie laufen nicht über unsere Server, und du brauchst kein Konto.' },
+        { h3: 'Was gesendet wird' },
+        {
+          ul: [
+            'Dein aktueller Standort, auf etwa 1 km gerundet, wenn du den Standortzugriff erlaubt hast',
+            'Die Koordinaten deiner gespeicherten Orte, ebenso gerundet, solange Meine Orte geöffnet ist',
+            'Sonst nichts: weder dein Name noch deine Apple-ID, deine Gewohnheiten oder eine Kennung von uns',
+          ],
+        },
+        { h3: 'Wie oft' },
+        {
+          ul: [
+            'Das Wetter an deinem Standort wird höchstens alle 30 Minuten abgefragt, das eines Orts höchstens stündlich, und nur, solange die App geöffnet ist',
+            'Im Hintergrund fragt die App das Wetter nie ab',
+            'Die Werte werden nur auf deinem Gerät gespeichert, bis zu 3 Stunden, damit das Wetter auch offline zu sehen ist; wir erhalten oder speichern sie nie',
+          ],
+        },
+        { h3: 'Deine Kontrolle' },
+        {
+          ul: [
+            'Schalte „Himmel anzeigen“ unter Einstellungen > Allgemein > Wetter aus, dann wird das Wetter an deinem Standort nicht mehr abgefragt',
+            'Ohne Standortzugriff wird fürs Wetter kein Standort gesendet, und der Himmel folgt der Tageszeit',
+            'Wetteranfragen verarbeitet Apple gemäß der [Datenschutzrichtlinie von Apple](https://www.apple.com/legal/privacy/)',
           ],
         },
       ],
@@ -154,6 +185,7 @@ const doc: Doc = {
             '**StoreKit:** für In-App-Käufe und Abos',
             '**Apple Push Notification Service:** für die Zustellung von Aktualisierungen der Live-Aktivitäten',
             '**WatchConnectivity:** für die direkte Synchronisierung zwischen deinem iPhone und der gekoppelten Apple Watch. Gewohnheitsdaten gehen direkt über Bluetooth/WLAN zwischen deinen Geräten, ohne einen Server, sodass die Watch-App auch bei ausgeschaltetem iCloud-Sync funktioniert.',
+            '**WeatherKit (Apple Weather):** um das Wetter zu zeigen, wie unter „Wetter“ beschrieben.',
           ],
         },
         { p: 'Diese Dienste stellt Apple bereit; es gilt die [Datenschutzrichtlinie von Apple](https://www.apple.com/legal/privacy/).' },

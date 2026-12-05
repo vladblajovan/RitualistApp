@@ -4,7 +4,7 @@ const doc: Doc = {
   metaTitle: 'Tes choix de confidentialité - Ritualist',
   metaDescription: 'Ce que tu peux voir, modifier, exporter et supprimer dans Ritualist, et où le faire.',
   title: 'Tes choix de confidentialité',
-  updated: '10 novembre 2026',
+  updated: '5 décembre 2026',
   sections: [
     {
       blocks: [
@@ -26,12 +26,13 @@ const doc: Doc = {
       blocks: [
         { choice: { title: 'Statistiques d’utilisation anonymes', body: 'Ritualist envoie des données anonymes sur l’utilisation de l’app, jamais tes habitudes ni rien de ce que tu écris. Désactive-les et plus rien n’est envoyé depuis cet appareil. Consulte la [politique de confidentialité](/privacy) pour savoir exactement ce qu’elles comprennent.', where: 'Réglages › iCloud et sauvegardes › Partager les statistiques d’utilisation (Ritualist 2.1 et versions ultérieures).' } },
         { choice: { title: 'À propos de toi', body: 'L’analyse de personnalité ne fonctionne qu’avec ton consentement, entièrement sur ton appareil, et ses résultats ne le quittent jamais. Retirer ton consentement l’arrête et supprime chaque analyse. Tu peux aussi supprimer les analyses passées une par une.', where: 'Réglages › À propos de toi, puis ses détails de confidentialité › Retirer le consentement.' } },
+        { choice: { title: 'Météo', body: 'Pour afficher la météo, Ritualist envoie ta position, arrondie à environ 1 km, à Apple Weather, au plus toutes les 30 minutes et uniquement quand l’app est ouverte ; dans Mes lieux, aussi les coordonnées arrondies de tes lieux. Désactive le ciel et la météo là où tu es n’est plus demandée. Voir la [Politique de confidentialité](/privacy) pour les détails.', where: 'Réglages › Général › Météo › Afficher le ciel.' } },
       ],
     },
     {
       title: 'Autorisations',
       blocks: [
-        { choice: { title: 'Localisation, Apple Health, notifications et Activités en direct', body: 'Chacune n’est demandée que lorsqu’une fonctionnalité en a besoin, et peut être désactivée à tout moment. La localisation ne sert qu’aux rappels de lieu ; les données d’Apple Health ne quittent jamais ton appareil ni ton app Santé.', where: 'Réglages iOS › Apps › Ritualist.' } },
+        { choice: { title: 'Localisation, Apple Health, notifications et Activités en direct', body: 'Chacune n’est demandée que lorsqu’une fonctionnalité en a besoin, et peut être désactivée à tout moment. La localisation sert aux rappels de lieu et, si tu l’autorises, à afficher la météo ; les données d’Apple Health ne quittent jamais ton appareil ni ton app Santé.', where: 'Réglages iOS › Apps › Ritualist.' } },
       ],
     },
     {
