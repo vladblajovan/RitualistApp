@@ -4,14 +4,14 @@ const doc: Doc = {
   metaTitle: 'Informativa sulla privacy - Ritualist',
   metaDescription: 'Informativa sulla privacy dell’app Ritualist per le abitudini.',
   title: 'Informativa sulla privacy',
-  updated: '10 novembre 2026',
+  updated: '5 dicembre 2026',
   legal: true,
   sections: [
     {
       title: 'Introduzione',
       blocks: [
         { p: 'Ritualist (“noi”, “nostro” o “ci”) si impegna a proteggere la tua privacy. Questa Informativa sulla privacy spiega come raccogliamo, usiamo e proteggiamo le tue informazioni quando usi la nostra applicazione iOS.' },
-        { note: '**In sintesi:** Ritualist è progettata mettendo la privacy al primo posto. I dati delle tue abitudini restano sul tuo dispositivo e nel tuo account iCloud personale. Non abbiamo accesso ai tuoi dati. Le uniche eccezioni sono le statistiche di utilizzo anonime, che non includono mai nulla di ciò che scrivi, e dati temporali minimi e non identificativi per le Attività in tempo reale del digiuno, entrambi descritti più avanti.' },
+        { note: '**In sintesi:** Ritualist è progettata mettendo la privacy al primo posto. I dati delle tue abitudini restano sul tuo dispositivo e nel tuo account iCloud personale. Non abbiamo accesso ai tuoi dati. Le uniche eccezioni sono le statistiche di utilizzo anonime, che non includono mai nulla di ciò che scrivi, e dati temporali minimi e non identificativi per le Attività in tempo reale del digiuno, entrambi descritti più avanti. Per mostrare il meteo, l’app chiede ad Apple Weather le previsioni per la tua posizione approssimativa; vedi “Meteo” più avanti.' },
       ],
     },
     {
@@ -21,7 +21,7 @@ const doc: Doc = {
         {
           ul: [
             '**Informazioni del profilo:** nome, foto del profilo, genere e fascia d’età (tutti facoltativi)',
-            '**Dati delle abitudini:** le abitudini che crei, inclusi nomi, pianificazioni, promemoria e registrazioni di completamento',
+            '**Dati delle abitudini:** le abitudini, le attività e i rituali che crei, inclusi nomi, pianificazioni, promemoria e registrazioni di completamento',
             '**Categorie:** le categorie personalizzate che crei per organizzare le tue abitudini',
           ],
         },
@@ -29,6 +29,7 @@ const doc: Doc = {
         {
           ul: [
             '**Dati sulla posizione:** solo quando attivi i promemoria basati sulla posizione per abitudini specifiche. Usiamo il geofencing per attivare i promemoria quando arrivi in luoghi designati o te ne vai.',
+            '**Posizioni per il meteo:** se hai consentito l’accesso alla posizione, la tua posizione approssimativa e le coordinate approssimative dei tuoi luoghi salvati vengono inviate ad Apple Weather per mostrare il meteo. Vedi “Meteo” più avanti.',
             '**Tempi delle Attività in tempo reale del digiuno:** quando è in corso un’Attività in tempo reale del digiuno, l’app invia al nostro backend un token push dell’Attività in tempo reale e gli orari di inizio e di obiettivo del digiuno, così la schermata di blocco, la Dynamic Island e Apple Watch si aggiornano in tempo. Vedi “Aggiornamenti delle Attività in tempo reale” più avanti.',
             '**Dati di utilizzo anonimi:** raccogliamo dati anonimi sull’interazione con il prodotto (ad esempio quali schermate vengono visitate e quali funzioni vengono usate), prestazioni e diagnostica dell’app, eventi di abbonamento e acquisto, e una posizione approssimativa (paese e città) ricavata dal tuo indirizzo IP, per capire come viene usata l’app e migliorare l’esperienza. Questi dati non sono collegati alla tua identità. Vedi la sezione “Statistiche” più avanti per i dettagli.',
           ],
@@ -67,13 +68,13 @@ const doc: Doc = {
     {
       title: 'Dati sulla posizione',
       blocks: [
-        { p: 'Ritualist chiede l’accesso alla posizione solo se scegli di impostare promemoria basati sulla posizione per le tue abitudini.' },
+        { p: 'Ritualist chiede l’accesso alla posizione solo se scegli di impostare promemoria basati sulla posizione per le tue abitudini. Se l’hai consentito, l’app usa la tua posizione anche per mostrare il meteo; non chiede mai l’accesso alla posizione solo per il meteo.' },
         { h3: 'Come usiamo la posizione' },
         {
           ul: [
             'Per inviarti promemoria delle abitudini quando arrivi in luoghi specifici o te ne vai',
             'Il monitoraggio della posizione avviene interamente sul dispositivo, tramite le API di geofencing di Apple',
-            'I tuoi luoghi salvati e i promemoria di posizione non vengono mai inviati a noi o a terze parti. Come il resto dei tuoi dati, si sincronizzano solo tramite il tuo account iCloud personale',
+            'I tuoi luoghi salvati e i promemoria di posizione non vengono mai inviati a noi. Come il resto dei tuoi dati, si sincronizzano solo tramite il tuo account iCloud personale. Solo le coordinate approssimative di un luogo vanno ad Apple Weather, per mostrarne il meteo (vedi “Meteo” più avanti)',
             'Le statistiche possono registrare una posizione approssimativa (paese e città) ricavata dal tuo indirizzo IP, mai la tua posizione precisa; vedi “Statistiche” più avanti',
           ],
         },
@@ -83,6 +84,36 @@ const doc: Doc = {
             'L’accesso alla posizione è facoltativo e si può disattivare in qualsiasi momento nelle Impostazioni di iOS',
             'Puoi rimuovere i promemoria basati sulla posizione dalle singole abitudini',
             'Supportiamo i permessi “Mentre usi l’app” e “Sempre”, secondo la tua preferenza',
+          ],
+        },
+      ],
+    },
+    {
+      title: 'Meteo',
+      blocks: [
+        { p: 'Ritualist mostra il meteo attuale dietro le intestazioni dell’app e in I miei luoghi, con Apple Weather (WeatherKit). Le richieste del meteo vanno direttamente dal tuo dispositivo ad Apple; non passano dai nostri server e non serve alcun account.' },
+        { h3: 'Cosa viene inviato' },
+        {
+          ul: [
+            'La tua posizione attuale, arrotondata a circa 1 km, se hai consentito l’accesso alla posizione',
+            'Le coordinate dei tuoi luoghi salvati, arrotondate allo stesso modo, mentre I miei luoghi è aperto',
+            'Nient’altro: né il tuo nome, né il tuo ID Apple, né le tue abitudini, né alcun nostro identificativo',
+          ],
+        },
+        { h3: 'Con quale frequenza' },
+        {
+          ul: [
+            'Il meteo dove ti trovi viene richiesto al massimo ogni 30 minuti, e quello di ogni luogo al massimo ogni ora, solo mentre l’app è aperta',
+            'L’app non controlla mai il meteo in background',
+            'I dati restano solo sul tuo dispositivo, fino a 3 ore, così il meteo si vede anche offline; non li riceviamo né li conserviamo mai',
+          ],
+        },
+        { h3: 'Il tuo controllo' },
+        {
+          ul: [
+            'Disattiva “Mostra il cielo” in Impostazioni > Generali > Meteo e il meteo dove ti trovi non viene più richiesto',
+            'Senza accesso alla posizione, per il meteo non viene inviata alcuna posizione, e il cielo segue l’ora del giorno',
+            'Le richieste del meteo sono gestite da Apple secondo l’[Informativa sulla privacy di Apple](https://www.apple.com/legal/privacy/)',
           ],
         },
       ],
@@ -154,6 +185,7 @@ const doc: Doc = {
             '**StoreKit:** per elaborare acquisti in-app e abbonamenti',
             '**Servizio di notifiche push di Apple:** per consegnare gli aggiornamenti delle Attività in tempo reale',
             '**WatchConnectivity:** per la sincronizzazione diretta tra il tuo iPhone e l’Apple Watch abbinato. I dati delle abitudini passano direttamente tra i tuoi dispositivi via Bluetooth/Wi-Fi senza passare da alcun server, così l’app per Watch funziona anche con la sincronizzazione iCloud disattivata.',
+            '**WeatherKit (Apple Weather):** per mostrare il meteo, come descritto in “Meteo”.',
           ],
         },
         { p: 'Questi servizi sono forniti da Apple e regolati dall’[Informativa sulla privacy di Apple](https://www.apple.com/legal/privacy/).' },

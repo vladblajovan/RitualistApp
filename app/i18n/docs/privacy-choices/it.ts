@@ -4,7 +4,7 @@ const doc: Doc = {
   metaTitle: 'Le tue scelte sulla privacy - Ritualist',
   metaDescription: 'Cosa puoi vedere, cambiare, esportare ed eliminare in Ritualist, e dove farlo.',
   title: 'Le tue scelte sulla privacy',
-  updated: '10 novembre 2026',
+  updated: '5 dicembre 2026',
   sections: [
     {
       blocks: [
@@ -26,12 +26,13 @@ const doc: Doc = {
       blocks: [
         { choice: { title: 'Statistiche di utilizzo anonime', body: 'Ritualist invia dati anonimi su come viene usata l’app, mai le tue abitudini o qualcosa che scrivi. Disattivale e da quel dispositivo non viene più inviato nulla. Vedi l’[Informativa sulla privacy](/privacy) per sapere esattamente cosa includono.', where: 'Impostazioni › iCloud e backup › Condividi dati di utilizzo (Ritualist 2.1 e successive).' } },
         { choice: { title: 'Su di te', body: 'L’analisi della personalità funziona solo con il tuo consenso, interamente sul tuo dispositivo, e i suoi risultati non lo lasciano mai. Revocare il consenso la interrompe ed elimina ogni analisi. Puoi anche eliminare le analisi passate una per una.', where: 'Impostazioni › Su di te, poi i dettagli sulla privacy › Revoca il consenso.' } },
+        { choice: { title: 'Meteo', body: 'Per mostrare il meteo, Ritualist invia la tua posizione, arrotondata a circa 1 km, ad Apple Weather, al massimo ogni 30 minuti e solo mentre l’app è aperta; in I miei luoghi, anche le coordinate arrotondate dei tuoi luoghi. Disattiva il cielo e il meteo dove ti trovi non viene più richiesto. Vedi l’[Informativa sulla privacy](/privacy) per i dettagli.', where: 'Impostazioni › Generali › Meteo › Mostra il cielo.' } },
       ],
     },
     {
       title: 'Permessi',
       blocks: [
-        { choice: { title: 'Posizione, Apple Health, notifiche e Attività in tempo reale', body: 'Ognuno viene chiesto solo quando una funzione ne ha bisogno, e si può disattivare in qualsiasi momento. La posizione è usata solo per i promemoria di luogo; i dati di Apple Health non lasciano mai il tuo dispositivo o la tua app Salute.', where: 'Impostazioni di iOS › App › Ritualist.' } },
+        { choice: { title: 'Posizione, Apple Health, notifiche e Attività in tempo reale', body: 'Ognuno viene chiesto solo quando una funzione ne ha bisogno, e si può disattivare in qualsiasi momento. La posizione è usata per i promemoria di luogo e, se lo consenti, per mostrare il meteo; i dati di Apple Health non lasciano mai il tuo dispositivo o la tua app Salute.', where: 'Impostazioni di iOS › App › Ritualist.' } },
       ],
     },
     {

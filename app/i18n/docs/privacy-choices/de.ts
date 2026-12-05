@@ -4,7 +4,7 @@ const doc: Doc = {
   metaTitle: 'Deine Datenschutz-Optionen - Ritualist',
   metaDescription: 'Was du in Ritualist sehen, ändern, exportieren und löschen kannst, und wo.',
   title: 'Deine Datenschutz-Optionen',
-  updated: '10. November 2026',
+  updated: '5. Dezember 2026',
   sections: [
     {
       blocks: [
@@ -26,12 +26,13 @@ const doc: Doc = {
       blocks: [
         { choice: { title: 'Anonyme Nutzungsanalysen', body: 'Ritualist sendet anonyme Daten darüber, wie die App genutzt wird, nie deine Gewohnheiten oder etwas, das du schreibst. Schalte sie aus, und von diesem Gerät wird nichts mehr gesendet. Was genau sie umfassen, steht in der [Datenschutzerklärung](/privacy).', where: 'Einstellungen › iCloud & Backups › Nutzungsanalysen teilen (Ritualist 2.1 und neuer).' } },
         { choice: { title: 'Über dich', body: 'Die Persönlichkeitsanalyse läuft nur mit deiner Einwilligung, vollständig auf deinem Gerät, und ihre Ergebnisse verlassen es nie. Widerrufst du die Einwilligung, endet sie und jede Analyse wird gelöscht. Frühere Analysen kannst du auch einzeln löschen.', where: 'Einstellungen › Über dich, dann die Datenschutzdetails › Einwilligung widerrufen.' } },
+        { choice: { title: 'Wetter', body: 'Um das Wetter zu zeigen, sendet Ritualist deinen Standort, auf etwa 1 km gerundet, an Apple Weather, höchstens alle 30 Minuten und nur, solange die App geöffnet ist; unter Meine Orte auch die gerundeten Koordinaten deiner Orte. Schalte den Himmel aus, dann wird das Wetter an deinem Standort nicht mehr abgefragt. Details stehen in der [Datenschutzerklärung](/privacy).', where: 'Einstellungen › Allgemein › Wetter › Himmel anzeigen.' } },
       ],
     },
     {
       title: 'Berechtigungen',
       blocks: [
-        { choice: { title: 'Standort, Apple Health, Mitteilungen und Live-Aktivitäten', body: 'Jede wird nur erfragt, wenn eine Funktion sie braucht, und lässt sich jederzeit ausschalten. Der Standort wird nur für Ortserinnerungen genutzt; Daten aus Apple Health verlassen nie dein Gerät oder deine Health-App.', where: 'iOS-Einstellungen › Apps › Ritualist.' } },
+        { choice: { title: 'Standort, Apple Health, Mitteilungen und Live-Aktivitäten', body: 'Jede wird nur erfragt, wenn eine Funktion sie braucht, und lässt sich jederzeit ausschalten. Der Standort wird für Ortserinnerungen genutzt und, wenn erlaubt, um das Wetter zu zeigen; Daten aus Apple Health verlassen nie dein Gerät oder deine Health-App.', where: 'iOS-Einstellungen › Apps › Ritualist.' } },
       ],
     },
     {

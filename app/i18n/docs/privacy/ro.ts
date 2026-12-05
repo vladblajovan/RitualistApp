@@ -4,14 +4,14 @@ const doc: Doc = {
   metaTitle: 'Politica de confidențialitate - Ritualist',
   metaDescription: 'Politica de confidențialitate a aplicației de obiceiuri Ritualist.',
   title: 'Politica de confidențialitate',
-  updated: '10 noiembrie 2026',
+  updated: '5 decembrie 2026',
   legal: true,
   sections: [
     {
       title: 'Introducere',
       blocks: [
         { p: 'Ritualist („noi”, „nostru” sau „ne”) se angajează să-ți protejeze confidențialitatea. Această Politică de confidențialitate explică cum colectăm, folosim și protejăm informațiile tale când folosești aplicația noastră pentru iOS.' },
-        { note: '**Pe scurt:** Ritualist e gândită cu confidențialitatea pe primul loc. Datele obiceiurilor tale rămân pe dispozitivul tău și în contul tău personal iCloud. Nu avem acces la datele tale. Singurele excepții sunt statisticile de utilizare anonime, care nu includ niciodată ceva din ce scrii, și date minime de timp, care nu te identifică, pentru Activitățile live ale postului, ambele descrise mai jos.' },
+        { note: '**Pe scurt:** Ritualist e gândită cu confidențialitatea pe primul loc. Datele obiceiurilor tale rămân pe dispozitivul tău și în contul tău personal iCloud. Nu avem acces la datele tale. Singurele excepții sunt statisticile de utilizare anonime, care nu includ niciodată ceva din ce scrii, și date minime de timp, care nu te identifică, pentru Activitățile live ale postului, ambele descrise mai jos. Ca să arate vremea, aplicația cere de la Apple Weather prognoza pentru locația ta aproximativă; vezi „Vremea” mai jos.' },
       ],
     },
     {
@@ -21,7 +21,7 @@ const doc: Doc = {
         {
           ul: [
             '**Informațiile profilului:** nume, poză de profil, gen și grupă de vârstă (toate opționale)',
-            '**Datele obiceiurilor:** obiceiurile pe care le creezi, cu nume, programe, mementouri și înregistrări de bifare',
+            '**Datele obiceiurilor:** obiceiurile, sarcinile și ritualurile pe care le creezi, cu nume, programe, mementouri și înregistrări de bifare',
             '**Categorii:** categoriile proprii pe care le creezi ca să-ți organizezi obiceiurile',
           ],
         },
@@ -29,6 +29,7 @@ const doc: Doc = {
         {
           ul: [
             '**Date de locație:** doar când activezi mementouri pe bază de locație pentru anumite obiceiuri. Folosim geofencing ca să declanșăm mementouri când ajungi în locuri stabilite sau pleci din ele.',
+            '**Locații pentru vreme:** dacă ai permis accesul la locație, locația ta aproximativă și coordonatele aproximative ale locurilor salvate sunt trimise către Apple Weather ca să arate vremea. Vezi „Vremea” mai jos.',
             '**Timpii Activităților live ale postului:** cât rulează o Activitate live de post, aplicația trimite către backendul nostru un token push al Activității live și orele de început și de obiectiv ale postului, ca ecranul de blocare, Dynamic Island și Apple Watch să se actualizeze la timp. Vezi „Actualizările Activităților live” mai jos.',
             '**Date de utilizare anonime:** colectăm date anonime despre interacțiunea cu produsul (de exemplu ce ecrane sunt vizitate și ce funcții sunt folosite), performanța și diagnosticul aplicației, evenimente de abonament și cumpărare, și o locație aproximativă (țară și oraș) dedusă din adresa ta IP, ca să înțelegem cum e folosită aplicația și să o îmbunătățim. Aceste date nu sunt legate de identitatea ta. Detalii în secțiunea „Statistici” mai jos.',
           ],
@@ -67,13 +68,13 @@ const doc: Doc = {
     {
       title: 'Date de locație',
       blocks: [
-        { p: 'Ritualist cere acces la locație doar dacă alegi să configurezi mementouri pe bază de locație pentru obiceiurile tale.' },
+        { p: 'Ritualist cere acces la locație doar dacă alegi să configurezi mementouri pe bază de locație pentru obiceiurile tale. Dacă l-ai permis, aplicația folosește locația ta și ca să arate vremea; nu cere niciodată acces la locație doar pentru vreme.' },
         { h3: 'Cum folosim locația' },
         {
           ul: [
             'Ca să-ți trimitem mementouri pentru obiceiuri când ajungi în anumite locuri sau pleci din ele',
             'Urmărirea locației se face în întregime pe dispozitiv, cu interfețele de geofencing ale Apple',
-            'Locurile salvate și mementourile de loc nu ne sunt trimise niciodată nouă sau unor terți. Ca restul datelor tale, se sincronizează doar prin contul tău personal iCloud',
+            'Locurile salvate și mementourile de loc nu ne sunt trimise niciodată nouă. Ca restul datelor tale, se sincronizează doar prin contul tău personal iCloud. Doar coordonatele aproximative ale unui loc ajung la Apple Weather, ca să-i arate vremea (vezi „Vremea” mai jos)',
             'Statisticile pot înregistra o locație aproximativă (țară și oraș) dedusă din adresa ta IP, niciodată locația ta exactă; vezi „Statistici” mai jos',
           ],
         },
@@ -83,6 +84,36 @@ const doc: Doc = {
             'Accesul la locație e opțional și poate fi dezactivat oricând din Setările iOS',
             'Poți elimina mementourile pe bază de locație de la fiecare obicei',
             'Acceptăm permisiunile „Când folosești aplicația” și „Întotdeauna”, după preferința ta',
+          ],
+        },
+      ],
+    },
+    {
+      title: 'Vremea',
+      blocks: [
+        { p: 'Ritualist arată vremea de acum în spatele antetelor aplicației și în Locurile mele, cu Apple Weather (WeatherKit). Cererile pentru vreme merg direct de pe dispozitivul tău la Apple; nu trec prin serverele noastre și nu ai nevoie de niciun cont.' },
+        { h3: 'Ce se trimite' },
+        {
+          ul: [
+            'Locația ta actuală, rotunjită la aproximativ 1 km, dacă ai permis accesul la locație',
+            'Coordonatele locurilor salvate, rotunjite la fel, cât timp Locurile mele e deschis',
+            'Nimic altceva: nici numele tău, nici ID-ul Apple, nici obiceiurile tale, nici vreun identificator de-al nostru',
+          ],
+        },
+        { h3: 'Cât de des' },
+        {
+          ul: [
+            'Vremea de unde ești e cerută cel mult o dată la 30 de minute, iar a fiecărui loc cel mult o dată pe oră, doar cât timp aplicația e deschisă',
+            'Aplicația nu verifică niciodată vremea în fundal',
+            'Datele sunt păstrate doar pe dispozitivul tău, până la 3 ore, ca vremea să se vadă și offline; noi nu le primim și nu le păstrăm niciodată',
+          ],
+        },
+        { h3: 'Controlul tău' },
+        {
+          ul: [
+            'Dezactivează „Afișează cerul” din Setări > General > Vremea și vremea de unde ești nu mai e cerută',
+            'Fără acces la locație, nu se trimite nicio locație pentru vreme, iar cerul urmează ora din zi',
+            'Cererile pentru vreme sunt gestionate de Apple conform [Politicii de confidențialitate Apple](https://www.apple.com/legal/privacy/)',
           ],
         },
       ],
@@ -154,6 +185,7 @@ const doc: Doc = {
             '**StoreKit:** pentru procesarea achizițiilor din aplicație și a abonamentelor',
             '**Serviciul de notificări push al Apple:** pentru livrarea actualizărilor Activităților live',
             '**WatchConnectivity:** pentru sincronizarea directă între iPhone și Apple Watch-ul asociat. Datele obiceiurilor trec direct între dispozitivele tale prin Bluetooth/Wi‑Fi, fără niciun server, așa că aplicația de pe ceas funcționează chiar și cu sincronizarea iCloud dezactivată.',
+            '**WeatherKit (Apple Weather):** ca să arate vremea, după cum e descris la „Vremea”.',
           ],
         },
         { p: 'Aceste servicii sunt oferite de Apple și guvernate de [Politica de confidențialitate a Apple](https://www.apple.com/legal/privacy/).' },

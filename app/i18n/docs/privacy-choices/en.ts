@@ -7,7 +7,7 @@ const doc: Doc = {
   metaTitle: 'Your Privacy Choices - Ritualist',
   metaDescription: 'What you can see, change, export and delete in Ritualist, and where to do it.',
   title: 'Your Privacy Choices',
-  updated: 'November 10, 2026',
+  updated: 'December 5, 2026',
   sections: [
     {
       blocks: [
@@ -29,12 +29,13 @@ const doc: Doc = {
       blocks: [
         { choice: { title: 'Anonymous usage analytics', body: 'Ritualist sends anonymous data on how the app is used, never your habits or anything you write. Turn it off and nothing more is sent from that device. See the [Privacy Policy](/privacy) for exactly what it includes.', where: 'Settings › iCloud & Backups › Share Usage Analytics (Ritualist 2.1 and later).' } },
         { choice: { title: 'About You', body: 'The personality analysis runs only with your consent, entirely on your device, and its results never leave it. Withdrawing your consent stops it and deletes every analysis. You can also delete past analyses one by one.', where: 'Settings › About You, then its privacy details › Withdraw Consent.' } },
+        { choice: { title: 'Weather', body: 'To show the weather, Ritualist sends your location, rounded to about 1 km, to Apple Weather, at most every 30 minutes and only while the app is open; on My Places, your places’ rounded coordinates too. Turn off the sky and the weather where you are is no longer requested. See the [Privacy Policy](/privacy) for details.', where: 'Settings › General › Weather › Show Sky.' } },
       ],
     },
     {
       title: 'Permissions',
       blocks: [
-        { choice: { title: 'Location, Apple Health, notifications and Live Activities', body: 'Each is asked for only when a feature needs it, and can be turned off at any time. Location is used only for place reminders; Apple Health data never leaves your device or your Health app.', where: 'iOS Settings › Apps › Ritualist.' } },
+        { choice: { title: 'Location, Apple Health, notifications and Live Activities', body: 'Each is asked for only when a feature needs it, and can be turned off at any time. Location is used for place reminders and, once allowed, to show the weather; Apple Health data never leaves your device or your Health app.', where: 'iOS Settings › Apps › Ritualist.' } },
       ],
     },
     {

@@ -4,7 +4,7 @@ const doc: Doc = {
   metaTitle: 'Opțiunile tale de confidențialitate - Ritualist',
   metaDescription: 'Ce poți vedea, schimba, exporta și șterge în Ritualist, și unde.',
   title: 'Opțiunile tale de confidențialitate',
-  updated: '10 noiembrie 2026',
+  updated: '5 decembrie 2026',
   sections: [
     {
       blocks: [
@@ -26,12 +26,13 @@ const doc: Doc = {
       blocks: [
         { choice: { title: 'Statistici de utilizare anonime', body: 'Ritualist trimite date anonime despre cum e folosită aplicația, niciodată obiceiurile tale sau ce scrii. Dezactivează-le și de pe acel dispozitiv nu se mai trimite nimic. Vezi [Politica de confidențialitate](/privacy) pentru ce includ exact.', where: 'Setări › iCloud și copii de rezervă › Trimite statistici de utilizare (Ritualist 2.1 și versiunile ulterioare).' } },
         { choice: { title: 'Despre tine', body: 'Analiza personalității rulează doar cu consimțământul tău, în întregime pe dispozitivul tău, iar rezultatele ei nu îl părăsesc niciodată. Retragerea consimțământului o oprește și șterge fiecare analiză. Poți șterge și analizele trecute pe rând.', where: 'Setări › Despre tine, apoi detaliile de confidențialitate › Retrage consimțământul.' } },
+        { choice: { title: 'Vremea', body: 'Ca să arate vremea, Ritualist trimite locația ta, rotunjită la aproximativ 1 km, către Apple Weather, cel mult o dată la 30 de minute și doar cât timp aplicația e deschisă; în Locurile mele, și coordonatele rotunjite ale locurilor tale. Dezactivează cerul și vremea de unde ești nu mai e cerută. Detaliile sunt în [Politica de confidențialitate](/privacy).', where: 'Setări › General › Vremea › Afișează cerul.' } },
       ],
     },
     {
       title: 'Permisiuni',
       blocks: [
-        { choice: { title: 'Locație, Apple Health, notificări și Activități live', body: 'Fiecare e cerută doar când o funcție are nevoie de ea și poate fi dezactivată oricând. Locația e folosită doar pentru mementourile de loc; datele din Apple Health nu părăsesc niciodată dispozitivul tău sau aplicația Sănătate.', where: 'Setări iOS › Aplicații › Ritualist.' } },
+        { choice: { title: 'Locație, Apple Health, notificări și Activități live', body: 'Fiecare e cerută doar când o funcție are nevoie de ea și poate fi dezactivată oricând. Locația e folosită pentru mementourile de loc și, dacă o permiți, ca să arate vremea; datele din Apple Health nu părăsesc niciodată dispozitivul tău sau aplicația Sănătate.', where: 'Setări iOS › Aplicații › Ritualist.' } },
       ],
     },
     {
