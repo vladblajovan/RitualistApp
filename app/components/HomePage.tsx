@@ -2,8 +2,9 @@
 
 import type { IconType } from 'react-icons';
 import { BsSmartwatch } from 'react-icons/bs';
-import { FaApple, FaInstagram, FaPaw } from 'react-icons/fa';
+import { FaApple, FaBed, FaInstagram } from 'react-icons/fa';
 import {
+  HiBadgeCheck,
   HiBell,
   HiChartBar,
   HiCheck,
@@ -14,6 +15,7 @@ import {
   HiCollection,
   HiDeviceMobile,
   HiDeviceTablet,
+  HiHand,
   HiHeart,
   HiLocationMarker,
   HiLightningBolt,
@@ -21,13 +23,12 @@ import {
   HiMicrophone,
   HiMoon,
   HiPause,
+  HiPencilAlt,
   HiPlay,
+  HiReply,
   HiSparkles,
   HiSun,
-  HiStar,
   HiTemplate,
-  HiTranslate,
-  HiViewGrid,
   HiX,
 } from 'react-icons/hi';
 import { AnimatePresence, MotionConfig, motion, useReducedMotion } from 'framer-motion';
@@ -800,7 +801,7 @@ function Hero() {
             onClick={() => track('whats_new_click', 'engagement', 'hero')}
             className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 py-1 pl-1 pr-3 text-[13px] font-semibold text-white/90 backdrop-blur transition hover:bg-white/20 lg:mb-0 lg:mt-5"
           >
-            <span className="rounded-full bg-[#ff9f0a] px-2 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-[#3d2300]">2.1</span>
+            <span className="rounded-full bg-[#ff9f0a] px-2 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-[#3d2300]">2.4</span>
             {t.whatsNew.heroBadge}
             <HiChevronRight className="h-4 w-4" aria-hidden />
           </a>
@@ -934,18 +935,18 @@ function SceneCarousel({ index, onChoose }: { index: number; onChoose: (index: n
 
 // MARK: - Sections
 
-// The app's own What's New for 2.1, item by item, with its icons and colors.
+// The app's own What's New from 2.2 to 2.4, newest first, with its icons and colors.
 const whatsNewIcons: { icon: IconType; color: string }[] = [
-  { icon: FaPaw, color: '#ff9500' },
-  { icon: HiViewGrid, color: '#0a84ff' },
+  { icon: HiHand, color: '#0a84ff' },
+  { icon: HiChartBar, color: '#ff3b30' },
+  { icon: HiBadgeCheck, color: '#ff9500' },
+  { icon: HiBell, color: '#0a84ff' },
+  { icon: FaBed, color: '#5e5ce6' },
+  { icon: HiPencilAlt, color: '#e6a800' },
+  { icon: HiReply, color: '#0a84ff' },
   { icon: HiMoon, color: '#5e5ce6' },
-  { icon: HiHeart, color: '#ff3b30' },
-  { icon: HiChartBar, color: '#32ade6' },
   { icon: HiLocationMarker, color: '#34c759' },
   { icon: BsSmartwatch, color: '#30b0c7' },
-  { icon: HiDeviceTablet, color: '#ff2d55' },
-  { icon: HiTranslate, color: '#34c759' },
-  { icon: HiStar, color: '#af52de' },
 ];
 
 function WhatsNewSection() {
